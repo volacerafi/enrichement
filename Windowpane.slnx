@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Windowpane.App/Windowpane.App.csproj" />
+    <Project Path="src/Windowpane.Core/Windowpane.Core.csproj" />
+    <Project Path="src/Windowpane.Mcp/Windowpane.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Windowpane.Tests/Windowpane.Tests.csproj" />
+  </Folder>
+</Solution>

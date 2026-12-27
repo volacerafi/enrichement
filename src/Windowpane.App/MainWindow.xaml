@@ -1,0 +1,74 @@
+<Window x:Class="Windowpane.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Windowpane" Width="680" Height="760" MinWidth="520" MinHeight="520"
+        Background="{StaticResource Page}" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource Ink}"
+        UseLayoutRounding="True" WindowStartupLocation="CenterScreen">
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="3*"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="2*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <DockPanel>
+      <Button x:Name="StopButton" DockPanel.Dock="Right" Style="{StaticResource Plain}" Padding="28,11" FontSize="15" FontWeight="SemiBold"
+              Foreground="White" Click="OnStopOrResume"/>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="StatusText" FontSize="20" FontWeight="SemiBold"/>
+        <TextBlock x:Name="StatusDetail" Foreground="{StaticResource Quiet}" Margin="0,3,16,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </DockPanel>
+
+    <Border Grid.Row="1" Background="#FFF6E0" BorderBrush="#E3C98A" BorderThickness="1" CornerRadius="6" Padding="12,9" Margin="0,18,0,0">
+      <TextBlock TextWrapping="Wrap" Foreground="#4F3B0B"
+                 Text="Text that Claude reads from a window goes to Anthropic’s servers. Do not allow windows with client data, banking or personal messages."/>
+    </Border>
+
+    <DockPanel Grid.Row="2" Margin="0,20,0,8">
+      <Button DockPanel.Dock="Right" Style="{StaticResource Plain}" Padding="12,4" Content="Refresh" Click="OnRefresh"/>
+      <TextBlock Style="{StaticResource Heading}" Text="Open apps" VerticalAlignment="Center"/>
+    </DockPanel>
+
+    <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="AppList" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="14,10">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource Plain}" MinWidth="86" Padding="12,5" VerticalAlignment="Center"
+                          Content="{Binding ButtonText}" Visibility="{Binding ButtonVisibility}" AutomationProperties.Name="{Binding ButtonName}" Click="OnAllowOrBlock"/>
+                  <StackPanel Margin="0,0,14,0">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding State}" Foreground="{Binding StateBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+
+    <TextBlock Grid.Row="4" Style="{StaticResource Heading}" Text="Log" Margin="0,20,0,8"/>
+
+    <ListView x:Name="LogList" Grid.Row="5" BorderBrush="{StaticResource Line}" Background="White">
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="Time" Width="70" DisplayMemberBinding="{Binding Time, StringFormat=HH:mm:ss}"/>
+          <GridViewColumn Header="App" Width="120" DisplayMemberBinding="{Binding App}"/>
+          <GridViewColumn Header="Window" Width="160" DisplayMemberBinding="{Binding Window}"/>
+          <GridViewColumn Header="Action" Width="72" DisplayMemberBinding="{Binding Action}"/>
+          <GridViewColumn Header="Result" Width="170" DisplayMemberBinding="{Binding Result}"/>
+        </GridView>
+      </ListView.View>
+    </ListView>
+
+    <TextBlock x:Name="LogPath" Grid.Row="6" Foreground="{StaticResource Quiet}" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+  </Grid>
+</Window>
